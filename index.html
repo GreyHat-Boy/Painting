@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linen &amp; Ochre — Original Paintings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;1,9..144,450&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script type="application/json" id="site-data">
+{
+  "brand": "Linen &amp; Ochre",
+  "brandSub": "STUDIO",
+  "tagline": "Original paintings, hand-mixed pigments, made in the studio.",
+  "heroEyebrow": "Original works — oil &amp; acrylic",
+  "heroTitle": "Paint that remembers where it came from.",
+  "heroSubtitle": "Original paintings by [Your Name] — earthy palettes, textured canvases, one piece at a time. Based in [Your City].",
+  "heroCtaPrimary": "View the gallery",
+  "heroCtaSecondary": "Commission a piece",
+  "aboutEyebrow": "The studio",
+  "aboutTitle": "Made by hand, kept a little rough on purpose",
+  "aboutText": "I work mostly in oil and cold wax, building up thin layers until a painting tells me it's finished. Most pieces start from a specific place or light — a doorway, a field at 6pm, the colour water goes in October — and get simplified until only the feeling is left. Nothing here is printed or reproduced; every canvas that leaves the studio is the only one of its kind.",
+  "aboutQuote": "Every painting starts as an argument between the brush and the canvas.",
+  "aboutQuoteAttr": "— from the studio notebook",
+  "processEyebrow": "Commissions",
+  "processTitle": "How a custom piece comes together",
+  "process": [
+    {"num":"01","title":"Consult","text":"We talk through size, palette, and the space it's going in — a few reference photos help."},
+    {"num":"02","title":"Create","text":"I paint in stages and send progress photos, so nothing arrives as a surprise."},
+    {"num":"03","title":"Deliver","text":"Finished, signed, and either shipped rolled in a tube or delivered ready to hang."}
+  ],
+  "galleryEyebrow": "Available now",
+  "galleryTitle": "From the studio wall",
+  "gallery": [
+    {"id":"p1","title":"Ochre Fields","medium":"Oil on canvas","size":"24 × 30 in","price":"420","image":null,"palette":1,"buyLink":""},
+    {"id":"p2","title":"Low Tide","medium":"Oil &amp; cold wax on panel","size":"16 × 20 in","price":"260","image":null,"palette":2,"buyLink":""},
+    {"id":"p3","title":"Winter Sienna","medium":"Acrylic on canvas","size":"30 × 40 in","price":"560","image":null,"palette":3,"buyLink":""},
+    {"id":"p4","title":"Marigold Study","medium":"Oil on linen","size":"12 × 12 in","price":"180","image":null,"palette":4,"buyLink":""},
+    {"id":"p5","title":"Ash &amp; Ember","medium":"Oil on canvas","size":"20 × 24 in","price":"340","image":null,"palette":5,"buyLink":""}
+  ],
+  "contactEyebrow": "Get in touch",
+  "contactTitle": "Commission a piece, or ask a question",
+  "contactEmail": "hello@yourpaintingstudio.com",
+  "contactPhone": "",
+  "instagram": "",
+  "location": "Your City, Your Country",
+  "paymentDefaultLink": "",
+  "currencySymbol": "$",
+  "footerNote": "Original paintings, shipped worldwide."
+}
+</script>
+
+<style>
+  :root{
+    --ink:#211d1b;
+    --ink-soft:#3a332e;
+    --canvas:#f1ead8;
+    --canvas-2:#e8ddc4;
+    --paper:#f8f4ea;
+    --sienna:#b5502d;
+    --sienna-dark:#8f3d21;
+    --ochre:#c89b3c;
+    --sage:#7c8a6e;
+    --line:rgba(33,29,27,0.14);
+    --shadow:0 18px 40px -20px rgba(33,29,27,0.35);
+    --radius:2px;
+    --font-display:'Fraunces', serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--canvas);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  @media (max-width:640px){.wrap{padding:0 20px;}}
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--sienna-dark);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 18px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--sienna);}
+
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;letter-spacing:-0.01em;}
+  .brush-underline{
+    position:relative;
+    display:inline-block;
+  }
+  .brush-underline svg{
+    position:absolute;left:-2%;bottom:-0.14em;width:104%;height:0.3em;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:40;
+    background:rgba(241,234,216,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:1180px;margin:0 auto;padding:18px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  @media (max-width:640px){.nav-inner{padding:16px 20px;}}
+  .brand{
+    font-family:var(--font-display);font-weight:600;font-size:22px;
+    display:flex;flex-direction:column;line-height:1;cursor:text;
+  }
+  .brand .sub{font-family:var(--font-mono);font-size:10px;letter-spacing:0.22em;color:var(--sienna-dark);margin-top:5px;}
+  nav.links{display:flex;gap:32px;font-size:14px;font-weight:500;}
+  nav.links a{text-decoration:none;position:relative;padding:4px 0;}
+  nav.links a:hover{color:var(--sienna-dark);}
+  .nav-cta{
+    font-family:var(--font-mono);font-size:12px;letter-spacing:0.05em;
+    border:1px solid var(--ink);padding:9px 16px;text-decoration:none;
+    transition:all .18s ease;
+  }
+  .nav-cta:hover{background:var(--ink);color:var(--paper);}
+  .hamburger{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .hamburger span{display:block;width:22px;height:2px;background:var(--ink);margin:5px 0;}
+  @media (max-width:860px){
+    nav.links{display:none;}
+    .nav-cta{display:none;}
+    .hamburger{display:block;}
+  }
+  .mobile-menu{display:none;flex-direction:column;gap:0;border-top:1px solid var(--line);}
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{padding:16px 20px;text-decoration:none;border-bottom:1px solid var(--line);font-size:15px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:96px 0 84px;
+    background:
+      radial-gradient(60% 50% at 82% 18%, rgba(197,145,58,0.28), transparent 70%),
+      radial-gradient(50% 45% at 100% 100%, rgba(181,80,45,0.18), transparent 70%),
+      var(--canvas);
+  }
+  .hero-inner{display:grid;grid-template-columns:1.1fr 0.8fr;gap:64px;align-items:center;}
+  @media (max-width:900px){.hero-inner{grid-template-columns:1fr;gap:48px;}}
+  .hero h1{font-size:clamp(38px,5.2vw,64px);line-height:1.04;}
+  .hero p.sub{font-size:17px;max-width:46ch;color:var(--ink-soft);margin:22px 0 34px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--font-body);font-weight:600;font-size:14.5px;
+    padding:14px 26px;border-radius:1px;text-decoration:none;
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .btn-primary{background:var(--sienna);color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow);}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent;}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);}
+  .hero-frame{
+    position:relative;aspect-ratio:4/5;border-radius:2px;
+    box-shadow:0 30px 60px -25px rgba(33,29,27,0.5);
+    transform:rotate(1.4deg);
+  }
+  .hero-frame::after{
+    content:"";position:absolute;inset:0;border:10px solid var(--paper);box-shadow:0 0 0 1px rgba(33,29,27,0.15);
+  }
+
+  /* ---------- SECTION shared ---------- */
+  section{padding:96px 0;}
+  @media (max-width:640px){section{padding:64px 0;}}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:52px;flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px);max-width:22ch;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:26px;
+  }
+  .art-card{
+    position:relative;
+    grid-column:span 3;
+    background:var(--paper);
+    box-shadow:var(--shadow);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .art-card:nth-child(1){grid-column:span 4;transform:rotate(-0.6deg);}
+  .art-card:nth-child(2){grid-column:span 2;transform:rotate(0.8deg);margin-top:36px;}
+  .art-card:nth-child(3){grid-column:span 3;transform:rotate(0.4deg);}
+  .art-card:nth-child(4){grid-column:span 3;transform:rotate(-0.5deg);margin-top:-10px;}
+  .art-card:nth-child(5){grid-column:span 3;transform:rotate(0.5deg);}
+  @media (max-width:860px){
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .art-card, .art-card:nth-child(1), .art-card:nth-child(2), .art-card:nth-child(3), .art-card:nth-child(4), .art-card:nth-child(5){
+      grid-column:span 1;margin-top:0;transform:none;
+    }
+  }
+  .art-card:hover{transform:translateY(-6px) rotate(0deg) !important;box-shadow:0 26px 50px -18px rgba(33,29,27,0.4);}
+  .art-canvas{
+    aspect-ratio:4/5;width:100%;position:relative;overflow:hidden;
+    background-size:cover;background-position:center;
+  }
+  .art-canvas img{width:100%;height:100%;object-fit:cover;}
+  .palette-1{background:radial-gradient(120% 90% at 20% 20%, #d98a3f, transparent 60%),radial-gradient(100% 80% at 90% 90%, #7c8a6e, transparent 60%), linear-gradient(160deg,#c89b3c,#8f3d21);}
+  .palette-2{background:radial-gradient(100% 90% at 80% 10%, #5f6f8a, transparent 60%),radial-gradient(90% 90% at 10% 90%, #b5502d, transparent 55%), linear-gradient(200deg,#211d1b,#3a3f4a);}
+  .palette-3{background:radial-gradient(110% 90% at 30% 80%, #e0b25e, transparent 60%),radial-gradient(90% 80% at 90% 20%, #8f3d21, transparent 60%), linear-gradient(150deg,#f1ead8,#b5502d);}
+  .palette-4{background:radial-gradient(100% 90% at 70% 30%, #d9c17a, transparent 60%),radial-gradient(90% 90% at 20% 80%, #7c8a6e, transparent 55%), linear-gradient(170deg,#c89b3c,#3a332e);}
+  .palette-5{background:radial-gradient(110% 100% at 40% 20%, #8f3d21, transparent 60%),radial-gradient(90% 90% at 90% 90%, #211d1b, transparent 55%), linear-gradient(180deg,#3a332e,#0f0d0c);}
+
+  .art-placard{
+    padding:16px 18px 18px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:10px;align-items:flex-start;
+  }
+  .art-placard .meta{min-width:0;}
+  .art-placard h3{font-size:16px;font-weight:600;margin-bottom:4px;}
+  .art-placard .desc{font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);letter-spacing:0.02em;}
+  .art-price{font-family:var(--font-mono);font-size:13px;white-space:nowrap;text-align:right;}
+  .art-buy{
+    margin-top:10px;display:inline-block;font-family:var(--font-mono);font-size:11px;
+    letter-spacing:0.04em;text-decoration:none;color:var(--sienna-dark);border-bottom:1px solid var(--sienna);
+  }
+
+  .add-card{
+    grid-column:span 3;display:none;align-items:center;justify-content:center;
+    aspect-ratio:4/5;border:1.5px dashed var(--sienna);color:var(--sienna-dark);
+    font-family:var(--font-mono);font-size:13px;cursor:pointer;background:transparent;text-align:center;padding:20px;
+  }
+  body.edit-mode .add-card{display:flex;}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:0.8fr 1.1fr;gap:70px;align-items:center;}
+  @media (max-width:860px){.about-grid{grid-template-columns:1fr;gap:36px;}}
+  .about-visual{
+    aspect-ratio:3/4;position:relative;box-shadow:var(--shadow);
+    background:linear-gradient(160deg,#e8ddc4,#c89b3c 60%,#8f3d21);
+  }
+  .about-text p{font-size:16.5px;color:var(--ink-soft);max-width:56ch;}
+  blockquote{
+    font-family:var(--font-display);font-style:italic;font-size:22px;
+    border-left:2px solid var(--sienna);padding-left:22px;margin:30px 0 10px;color:var(--ink);
+  }
+  blockquote cite{display:block;font-family:var(--font-mono);font-style:normal;font-size:11px;color:var(--ink-soft);margin-top:10px;}
+
+  /* ---------- PROCESS ---------- */
+  .process-strip{background:var(--ink);color:var(--paper);}
+  .process-strip .eyebrow{color:var(--ochre);}
+  .process-strip .eyebrow::before{background:var(--ochre);}
+  .process-strip h2{color:var(--paper);}
+  .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(248,244,234,0.14);margin-top:50px;}
+  @media (max-width:760px){.process-grid{grid-template-columns:1fr;}}
+  .process-card{background:var(--ink);padding:38px 34px;}
+  .process-num{font-family:var(--font-mono);font-size:13px;color:var(--ochre);}
+  .process-card h3{font-size:20px;margin:16px 0 10px;color:var(--paper);}
+  .process-card p{font-size:14.5px;color:rgba(248,244,234,0.72);margin:0;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+  @media (max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+  .contact-info dl{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;font-size:15px;margin-top:28px;}
+  .contact-info dt{font-family:var(--font-mono);font-size:11px;color:var(--sienna-dark);text-transform:uppercase;letter-spacing:0.06em;align-self:center;}
+  .contact-info dd{margin:0;}
+  form.contact-form{display:flex;flex-direction:column;gap:16px;}
+  form.contact-form input, form.contact-form textarea{
+    font-family:var(--font-body);font-size:15px;padding:14px 16px;border:1px solid var(--line);
+    background:var(--paper);border-radius:1px;
+  }
+  form.contact-form textarea{min-height:120px;resize:vertical;}
+  form.contact-form input:focus, form.contact-form textarea:focus{outline:2px solid var(--sienna);outline-offset:1px;}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:40px 0;border-top:1px solid var(--line);}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);}
+
+  /* ---------- EDITABLE STATE ---------- */
+  [data-edit]{outline-offset:4px;}
+  body.edit-mode [data-edit]{cursor:text;}
+  body.edit-mode [data-edit]:hover{outline:1.5px dashed var(--sienna);background:rgba(197,155,58,0.08);}
+  body.edit-mode [data-edit]:focus{outline:1.5px solid var(--sienna);background:rgba(197,155,58,0.14);}
+
+  /* ---------- EDIT MODE UI ---------- */
+  #edit-toggle{
+    position:fixed;bottom:26px;right:26px;z-index:100;
+    width:56px;height:56px;border-radius:50%;background:var(--ink);color:var(--paper);
+    border:none;box-shadow:0 12px 30px -8px rgba(0,0,0,0.5);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .2s ease, background .2s ease;
+  }
+  #edit-toggle:hover{transform:scale(1.06);}
+  body.edit-mode #edit-toggle{background:var(--sienna);}
+
+  #edit-bar{
+    position:fixed;bottom:26px;right:96px;z-index:100;
+    display:none;gap:8px;align-items:center;
+    background:var(--ink);padding:8px;border-radius:40px;box-shadow:0 12px 30px -8px rgba(0,0,0,0.5);
+  }
+  body.edit-mode #edit-bar{display:flex;}
+  #edit-bar button{
+    font-family:var(--font-mono);font-size:11px;color:var(--paper);background:transparent;border:none;
+    padding:8px 14px;border-radius:30px;cursor:pointer;white-space:nowrap;
+  }
+  #edit-bar button:hover{background:rgba(248,244,234,0.14);}
+  @media (max-width:760px){
+    #edit-bar{right:16px;bottom:92px;flex-wrap:wrap;max-width:calc(100vw - 32px);border-radius:14px;}
+    #edit-toggle{right:16px;bottom:16px;}
+  }
+
+  .card-tools{
+    position:absolute;top:10px;right:10px;display:none;gap:6px;z-index:5;
+  }
+  body.edit-mode .art-card:hover .card-tools{display:flex;}
+  .card-tools button{
+    width:30px;height:30px;border-radius:50%;border:none;background:rgba(33,29,27,0.85);color:#fff;
+    cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center;
+  }
+  .card-tools button.danger:hover{background:var(--sienna);}
+
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(33,29,27,0.55);backdrop-filter:blur(3px);
+    z-index:200;display:none;align-items:center;justify-content:center;padding:20px;
+  }
+  .modal-backdrop.open{display:flex;}
+  .modal{
+    background:var(--paper);max-width:460px;width:100%;max-height:88vh;overflow:auto;
+    padding:32px;box-shadow:0 30px 70px -20px rgba(0,0,0,0.5);
+  }
+  .modal h3{font-size:20px;margin-bottom:6px;}
+  .modal p.hint{font-size:13px;color:var(--ink-soft);margin:0 0 20px;}
+  .modal label{display:block;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:0.05em;margin:16px 0 6px;color:var(--sienna-dark);}
+  .modal input[type=text], .modal input[type=number], .modal input[type=url], .modal input[type=email], .modal input[type=tel]{
+    width:100%;font-family:var(--font-body);font-size:14px;padding:11px 12px;border:1px solid var(--line);background:#fff;
+  }
+  .modal input[type=file]{width:100%;font-size:13px;}
+  .modal .img-preview{margin-top:12px;aspect-ratio:4/5;width:100%;background-size:cover;background-position:center;border:1px solid var(--line);}
+  .modal-actions{display:flex;justify-content:space-between;gap:10px;margin-top:26px;}
+  .modal-actions .left{display:flex;gap:10px;}
+  .modal .close-x{position:absolute;top:14px;right:16px;background:none;border:none;font-size:20px;cursor:pointer;color:var(--ink-soft);}
+  .modal-wrap{position:relative;}
+
+  .toast{
+    position:fixed;bottom:96px;right:26px;z-index:300;background:var(--ink);color:var(--paper);
+    padding:12px 18px;font-family:var(--font-mono);font-size:12px;box-shadow:var(--shadow);
+    opacity:0;transform:translateY(8px);transition:all .25s ease;pointer-events:none;
+  }
+  .toast.show{opacity:1;transform:translateY(0);}
+
+  .first-tip{
+    position:fixed;bottom:92px;right:96px;z-index:100;max-width:230px;
+    background:var(--sage);color:#fff;padding:14px 16px;font-size:12.5px;box-shadow:var(--shadow);display:none;
+  }
+  .first-tip.show{display:block;}
+  @media (max-width:760px){.first-tip{right:16px;bottom:150px;}}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand" data-edit="brand"><span class="name"></span><span class="sub" data-edit="brandSub"></span></div>
+    <nav class="links">
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="#commissions">Commissions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Commission a piece</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+    <a href="#commissions">Commissions</a>
+    <a href="#contact">Contact</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <p class="eyebrow" data-edit="heroEyebrow"></p>
+      <h1 data-edit="heroTitle"></h1>
+      <p class="sub" data-edit="heroSubtitle"></p>
+      <div class="hero-ctas">
+        <a href="#gallery" class="btn btn-primary" data-edit="heroCtaPrimary"></a>
+        <a href="#contact" class="btn btn-ghost" data-edit="heroCtaSecondary"></a>
+      </div>
+    </div>
+    <div class="hero-frame palette-1" id="heroFrame"></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow" data-edit="galleryEyebrow"></p>
+        <h2 data-edit="galleryTitle"></h2>
+      </div>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual" id="aboutVisual"></div>
+    <div class="about-text">
+      <p class="eyebrow" data-edit="aboutEyebrow"></p>
+      <h2 data-edit="aboutTitle" style="margin-bottom:20px;"></h2>
+      <p data-edit="aboutText"></p>
+      <blockquote>
+        <span data-edit="aboutQuote"></span>
+        <cite data-edit="aboutQuoteAttr"></cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="commissions" class="process-strip">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:0;">
+      <div>
+        <p class="eyebrow" data-edit="processEyebrow"></p>
+        <h2 data-edit="processTitle"></h2>
+      </div>
+    </div>
+    <div class="process-grid" id="processGrid"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <p class="eyebrow" data-edit="contactEyebrow"></p>
+      <h2 data-edit="contactTitle"></h2>
+      <dl>
+        <dt>Email</dt><dd data-edit="contactEmail"></dd>
+        <dt>Phone</dt><dd data-edit="contactPhone"></dd>
+        <dt>Instagram</dt><dd data-edit="instagram"></dd>
+        <dt>Location</dt><dd data-edit="location"></dd>
+      </dl>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <input type="text" placeholder="Your name" required>
+      <input type="email" placeholder="Your email" required>
+      <textarea placeholder="Tell me about the piece you have in mind — size, palette, where it's going." required></textarea>
+      <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Send message</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span data-edit="footerNote"></span>
+    <span id="footerBrand"></span>
+  </div>
+</footer>
+
+<!-- EDIT MODE UI -->
+<button id="edit-toggle" title="Edit this site">✎</button>
+<div id="edit-bar">
+  <button id="btnAddPainting">+ Add painting</button>
+  <button id="btnSettings">⚙ Store settings</button>
+  <button id="btnDownload">⬇ Download site</button>
+  <button id="btnBackup">Backup .json</button>
+  <button id="btnRestore">Restore .json</button>
+  <input type="file" id="restoreInput" accept="application/json" style="display:none;">
+</div>
+<div class="first-tip" id="firstTip">Edit Mode is on. Click any text to rewrite it, or use the buttons on the right to add paintings and set up payments.</div>
+
+<!-- Painting modal -->
+<div class="modal-backdrop" id="paintingModalBackdrop">
+  <div class="modal modal-wrap">
+    <button class="close-x" data-close>×</button>
+    <h3 id="paintingModalTitle">Add a painting</h3>
+    <p class="hint">Upload a photo and fill in the details. This is added straight to your gallery.</p>
+    <label>Photo</label>
+    <input type="file" id="paintingImageInput" accept="image/*">
+    <div class="img-preview palette-1" id="paintingImgPreview"></div>
+    <label>Title</label>
+    <input type="text" id="paintingTitle" placeholder="e.g. Ochre Fields">
+    <label>Medium</label>
+    <input type="text" id="paintingMedium" placeholder="e.g. Oil on canvas">
+    <label>Size</label>
+    <input type="text" id="paintingSize" placeholder="e.g. 24 × 30 in">
+    <label>Price</label>
+    <input type="text" id="paintingPrice" placeholder="e.g. 420">
+    <label>Buy link (optional — overrides your default payment link)</label>
+    <input type="url" id="paintingBuyLink" placeholder="https://buy.stripe.com/...">
+    <div class="modal-actions">
+      <div class="left">
+        <button class="btn btn-ghost" data-close type="button">Cancel</button>
+      </div>
+      <button class="btn btn-primary" id="paintingSaveBtn" type="button">Save painting</button>
+    </div>
+  </div>
+</div>
+
+<!-- Settings modal -->
+<div class="modal-backdrop" id="settingsModalBackdrop">
+  <div class="modal modal-wrap">
+    <button class="close-x" data-close>×</button>
+    <h3>Store settings</h3>
+    <p class="hint">Set a default payment link — it's used on every painting that doesn't have its own buy link.</p>
+    <label>Default payment link</label>
+    <input type="url" id="settingsPaymentLink" placeholder="https://buy.stripe.com/... or Razorpay/PayPal link">
+    <label>Currency symbol</label>
+    <input type="text" id="settingsCurrency" placeholder="$">
+    <div class="modal-actions">
+      <div class="left"></div>
+      <button class="btn btn-primary" id="settingsSaveBtn" type="button">Save settings</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const STORAGE_KEY = "linenOchre_siteData_v1";
+  const TIP_KEY = "linenOchre_seenTip";
+
+  function loadInitialData(){
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if(saved){
+      try { return JSON.parse(saved); } catch(e){ /* fall through */ }
+    }
+    return JSON.parse(document.getElementById('site-data').textContent);
+  }
+
+  let data = loadInitialData();
+
+  function saveData(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+
+  function toast(msg){
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(()=> t.classList.remove('show'), 2600);
+  }
+
+  // ---------- RENDER ----------
+  function render(){
+    document.querySelector('.brand .name').textContent = data.brand.replace(/&amp;/g,'&');
+    document.querySelectorAll('[data-edit]').forEach(el=>{
+      const key = el.getAttribute('data-edit');
+      if(key === 'brand') return;
+      if(data.hasOwnProperty(key)){
+        el.innerHTML = data[key];
+      }
+    });
+    document.getElementById('footerBrand').textContent = data.brand.replace(/&amp;/g,'&') + ' © ' + new Date().getFullYear();
+
+    // process grid
+    const pg = document.getElementById('processGrid');
+    pg.innerHTML = '';
+    (data.process||[]).forEach((step)=>{
+      const div = document.createElement('div');
+      div.className = 'process-card';
+      div.innerHTML = `<div class="process-num">${step.num}</div><h3>${step.title}</h3><p>${step.text}</p>`;
+      pg.appendChild(div);
+    });
+
+    renderGallery();
+  }
+
+  function renderGallery(){
+    const grid = document.getElementById('galleryGrid');
+    grid.innerHTML = '';
+    (data.gallery||[]).forEach((p)=>{
+      const card = document.createElement('div');
+      card.className = 'art-card';
+      card.dataset.id = p.id;
+
+      const canvas = document.createElement('div');
+      canvas.className = 'art-canvas ' + (p.image ? '' : ('palette-' + (p.palette||1)));
+      if(p.image){
+        const img = document.createElement('img');
+        img.src = p.image;
+        img.alt = p.title || 'Painting';
+        canvas.appendChild(img);
+      }
+
+      const tools = document.createElement('div');
+      tools.className = 'card-tools';
+      tools.innerHTML = `<button title="Edit" data-action="edit">✎</button><button title="Delete" class="danger" data-action="delete">×</button>`;
+      canvas.appendChild(tools);
+
+      const placard = document.createElement('div');
+      placard.className = 'art-placard';
+      const link = p.buyLink || data.paymentDefaultLink || '';
+      placard.innerHTML = `
+        <div class="meta">
+          <h3>${p.title||'Untitled'}</h3>
+          <div class="desc">${p.medium||''}${p.size? ' · '+p.size : ''}</div>
+          ${link ? `<a class="art-buy" href="${link}" target="_blank" rel="noopener">Buy this piece →</a>` : `<span class="art-buy" style="opacity:.5;cursor:default;">Add a payment link →</span>`}
+        </div>
+        <div class="art-price">${data.currencySymbol||'$'}${p.price||''}</div>
+      `;
+
+      card.appendChild(canvas);
+      card.appendChild(placard);
+      grid.appendChild(card);
+
+      tools.querySelector('[data-action="edit"]').addEventListener('click', (e)=>{ e.stopPropagation(); openPaintingModal(p.id); });
+      tools.querySelector('[data-action="delete"]').addEventListener('click', (e)=>{
+        e.stopPropagation();
+        if(confirm(`Remove "${p.title||'this painting'}" from the gallery?`)){
+          data.gallery = data.gallery.filter(x=>x.id!==p.id);
+          saveData(); renderGallery(); toast('Painting removed');
+        }
+      });
+    });
+
+    const addCard = document.createElement('button');
+    addCard.className = 'add-card';
+    addCard.type = 'button';
+    addCard.innerHTML = '+ Add a painting';
+    addCard.addEventListener('click', ()=> openPaintingModal(null));
+    grid.appendChild(addCard);
+  }
+
+  // ---------- EDITABLE TEXT ----------
+  function bindEditableText(){
+    document.querySelectorAll('[data-edit]').forEach(el=>{
+      const key = el.getAttribute('data-edit');
+      el.addEventListener('blur', ()=>{
+        if(!document.body.classList.contains('edit-mode')) return;
+        if(key === 'brand'){
+          data.brand = el.querySelector('.name') ? el.querySelector('.name').textContent : el.textContent;
+        } else if(data.hasOwnProperty(key)){
+          data[key] = el.innerHTML;
+        }
+        saveData();
+      });
+    });
+  }
+
+  // ---------- EDIT MODE TOGGLE ----------
+  const editToggle = document.getElementById('edit-toggle');
+  editToggle.addEventListener('click', ()=>{
+    const on = document.body.classList.toggle('edit-mode');
+    document.querySelectorAll('[data-edit]').forEach(el=>{
+      if(el.getAttribute('data-edit')==='brand'){
+        el.querySelector('.name').setAttribute('contenteditable', on);
+      } else {
+        el.setAttribute('contenteditable', on);
+      }
+    });
+    if(on){
+      if(!localStorage.getItem(TIP_KEY)){
+        document.getElementById('firstTip').classList.add('show');
+        localStorage.setItem(TIP_KEY,'1');
+        setTimeout(()=> document.getElementById('firstTip').classList.remove('show'), 7000);
+      }
+      toast('Edit Mode on — click any text to change it');
+    } else {
+      document.getElementById('firstTip').classList.remove('show');
+      toast('Edit Mode off');
+    }
+  });
+
+  // ---------- MOBILE MENU ----------
+  document.getElementById('hamburger').addEventListener('click', ()=>{
+    document.getElementById('mobileMenu').classList.toggle('open');
+  });
+  document.querySelectorAll('.mobile-menu a').forEach(a=> a.addEventListener('click', ()=>{
+    document.getElementById('mobileMenu').classList.remove('open');
+  }));
+
+  // ---------- PAINTING MODAL ----------
+  const paintingBackdrop = document.getElementById('paintingModalBackdrop');
+  let editingId = null;
+  let pendingImage = null;
+
+  function openPaintingModal(id){
+    editingId = id;
+    pendingImage = null;
+    const p = id ? data.gallery.find(x=>x.id===id) : null;
+    document.getElementById('paintingModalTitle').textContent = p ? 'Edit painting' : 'Add a painting';
+    document.getElementById('paintingTitle').value = p ? (p.title||'') : '';
+    document.getElementById('paintingMedium').value = p ? (p.medium||'') : '';
+    document.getElementById('paintingSize').value = p ? (p.size||'') : '';
+    document.getElementById('paintingPrice').value = p ? (p.price||'') : '';
+    document.getElementById('paintingBuyLink').value = p ? (p.buyLink||'') : '';
+    document.getElementById('paintingImageInput').value = '';
+    const preview = document.getElementById('paintingImgPreview');
+    if(p && p.image){
+      preview.style.backgroundImage = `url(${p.image})`;
+      preview.className = 'img-preview';
+      pendingImage = p.image;
+    } else {
+      preview.style.backgroundImage = '';
+      preview.className = 'img-preview palette-' + ((p && p.palette) || 1);
+    }
+    paintingBackdrop.classList.add('open');
+  }
+
+  document.getElementById('paintingImageInput').addEventListener('change', (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt){
+      const img = new Image();
+      img.onload = function(){
+        const maxW = 1100;
+        const scale = Math.min(1, maxW / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+        pendingImage = dataUrl;
+        const preview = document.getElementById('paintingImgPreview');
+        preview.style.backgroundImage = `url(${dataUrl})`;
+        preview.className = 'img-preview';
+      };
+      img.src = evt.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('paintingSaveBtn').addEventListener('click', ()=>{
+    const title = document.getElementById('paintingTitle').value.trim();
+    if(!title){ alert('Give the painting a title first.'); return; }
+    const entry = {
+      id: editingId || ('p' + Date.now()),
+      title,
+      medium: document.getElementById('paintingMedium').value.trim(),
+      size: document.getElementById('paintingSize').value.trim(),
+      price: document.getElementById('paintingPrice').value.trim(),
+      buyLink: document.getElementById('paintingBuyLink').value.trim(),
+      image: pendingImage,
+      palette: (Math.floor(Math.random()*5)+1)
+    };
+    if(editingId){
+      const idx = data.gallery.findIndex(x=>x.id===editingId);
+      data.gallery[idx] = Object.assign({}, data.gallery[idx], entry, {palette: data.gallery[idx].palette});
+    } else {
+      data.gallery.push(entry);
+    }
+    saveData();
+    renderGallery();
+    paintingBackdrop.classList.remove('open');
+    toast(editingId ? 'Painting updated' : 'Painting added');
+  });
+
+  document.getElementById('btnAddPainting').addEventListener('click', ()=> openPaintingModal(null));
+
+  // ---------- SETTINGS MODAL ----------
+  const settingsBackdrop = document.getElementById('settingsModalBackdrop');
+  document.getElementById('btnSettings').addEventListener('click', ()=>{
+    document.getElementById('settingsPaymentLink').value = data.paymentDefaultLink || '';
+    document.getElementById('settingsCurrency').value = data.currencySymbol || '$';
+    settingsBackdrop.classList.add('open');
+  });
+  document.getElementById('settingsSaveBtn').addEventListener('click', ()=>{
+    data.paymentDefaultLink = document.getElementById('settingsPaymentLink').value.trim();
+    data.currencySymbol = document.getElementById('settingsCurrency').value.trim() || '$';
+    saveData();
+    renderGallery();
+    settingsBackdrop.classList.remove('open');
+    toast('Store settings saved');
+  });
+
+  document.querySelectorAll('[data-close]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      paintingBackdrop.classList.remove('open');
+      settingsBackdrop.classList.remove('open');
+    });
+  });
+  [paintingBackdrop, settingsBackdrop].forEach(bd=>{
+    bd.addEventListener('click', (e)=>{ if(e.target===bd) bd.classList.remove('open'); });
+  });
+
+  // ---------- DOWNLOAD FULL SITE (publish) ----------
+  document.getElementById('btnDownload').addEventListener('click', ()=>{
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelector('#site-data').textContent = JSON.stringify(data, null, 2);
+    clone.querySelector('body').classList.remove('edit-mode');
+    clone.querySelectorAll('[data-edit]').forEach(el=>{
+      if(el.getAttribute('data-edit')==='brand'){
+        el.querySelector('.name') && el.querySelector('.name').removeAttribute('contenteditable');
+      } else {
+        el.removeAttribute('contenteditable');
+      }
+    });
+    clone.querySelector('#paintingModalBackdrop').classList.remove('open');
+    clone.querySelector('#settingsModalBackdrop').classList.remove('open');
+    clone.querySelector('#firstTip').classList.remove('show');
+    const toastEl = clone.querySelector('#toast'); if(toastEl) toastEl.classList.remove('show');
+    const mm = clone.querySelector('#mobileMenu'); if(mm) mm.classList.remove('open');
+
+    const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+    const blob = new Blob([html], {type:'text/html'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'index.html';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast('Downloaded index.html — upload it to your host');
+  });
+
+  // ---------- BACKUP / RESTORE CONTENT ----------
+  document.getElementById('btnBackup').addEventListener('click', ()=>{
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'site-content-backup.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast('Content backup downloaded');
+  });
+  document.getElementById('btnRestore').addEventListener('click', ()=> document.getElementById('restoreInput').click());
+  document.getElementById('restoreInput').addEventListener('change', (e)=>{
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = (evt)=>{
+      try{
+        const parsed = JSON.parse(evt.target.result);
+        data = parsed;
+        saveData();
+        render();
+        bindEditableText();
+        toast('Content restored from backup');
+      }catch(err){
+        alert('That file could not be read as a valid backup.');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // ---------- CONTACT FORM ----------
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const inputs = this.querySelectorAll('input, textarea');
+    const name = inputs[0].value, email = inputs[1].value, msg = inputs[2].value;
+    const subject = encodeURIComponent('Commission inquiry from ' + name);
+    const body = encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')');
+    window.location.href = `mailto:${data.contactEmail}?subject=${subject}&body=${body}`;
+  });
+
+  // ---------- INIT ----------
+  render();
+  bindEditableText();
+})();
+</script>
+
+</body>
+</html>
